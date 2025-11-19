@@ -104,7 +104,7 @@ class BabyFootManager {
     });
 
     this.ws.on('party_deleted', (data) => {
-      this.parties = this.parties.filter(p => p.id !== data.partyId);
+      this.parties = this.parties.filter(p => p.id !== parseInt(data.partyId));
       this.renderParties();
       this.updateCounter();
     });
