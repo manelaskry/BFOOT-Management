@@ -30,6 +30,21 @@ export const deleteParty = async (id) => {
   await pool.query('DELETE FROM parties WHERE id = $1', [id]);
 };
 
+export const getMessages = async () => {
+  const result = await pool.query(
+    'SELECT * FROM messages ORDER BY created_at ASC LIMIT 50'
+  );
+  return result.rows;
+};
+
+export const createMessage = async (username, content) => {
+  const result = await pool.query(
+    'INSERT INTO messages (username, content) VALUES ($1, $2) RETURNING *',
+    [username, content]
+  );
+  return result.rows[0];
+};
+
 export const initDB = async () => {
   try {
     await pool.query(`
@@ -41,6 +56,12 @@ export const initDB = async () => {
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       );
 
+      CREATE TABLE IF NOT EXISTS messages (
+        id SERIAL PRIMARY KEY,
+        username VARCHAR(255) NOT NULL,
+        content TEXT NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
     `);
     console.log('Database initialized successfully');
   } catch (error) {
