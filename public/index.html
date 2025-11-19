@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BabyFoot Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>BabyFoot Manager</h1>
+      <div class="counter">
+        <span class="label">Parties actives:</span>
+        <span class="badge" id="activeCounter">0</span>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="parties-section">
+        <div class="section-header">
+          <h2>Mes Parties</h2>
+          <button class="btn btn-primary" id="createBtn">+ Nouvelle Partie</button>
+        </div>
+
+        <div class="create-form" id="createForm" style="display: none;">
+          <input 
+            type="text" 
+            id="partyName" 
+            placeholder="Nom de la partie..." 
+            maxlength="100"
+          >
+          <div class="form-actions">
+            <button class="btn btn-primary" id="submitBtn">Créer</button>
+            <button class="btn btn-secondary" id="cancelBtn">Annuler</button>
+          </div>
+        </div>
+
+        <div class="parties-list" id="partiesList">
+          <p class="empty-state">Aucune partie pour le moment</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
